@@ -9,20 +9,24 @@ fn main() {
     println!("The secret number is: {secret_number}");
 
     println!("Please input your guess.");
+    loop {
+        let mut guess = String::new();
 
-    let mut guess = String::new();
+        io::stdin()
+            .read_line(&mut guess)
+            .expect("Failed to read line");
 
-    io::stdin()
-        .read_line(&mut guess)
-        .expect("Failed to read line");
+        println!("You guessed: {guess}");
 
-    println!("You guessed: {guess}");
+        let guess: u32 = guess.trim().parse().expect("Please type a number");
 
-    let guess: u32 = guess.trim().parse().expect("Please type a number");
-
-    match guess.cmp(&secret_number) {
-        Ordering::Less => println!("太小了"),
-        Ordering::Greater => println!("太大了"),
-        Ordering::Equal => println!("正确"),
+        match guess.cmp(&secret_number) {
+            Ordering::Less => println!("太小了"),
+            Ordering::Greater => println!("太大了"),
+            Ordering::Equal => {
+                println!("正确");
+                break;
+            }
+        }
     }
 }
