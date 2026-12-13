@@ -6,7 +6,7 @@ fn main() {
 
     let secret_number = rand::rng().random_range(1..=100);
 
-    println!("The secret number is: {secret_number}");
+    // println!("The secret number is: {secret_number}");
 
     println!("Please input your guess.");
     loop {
@@ -17,7 +17,10 @@ fn main() {
             .expect("Failed to read line");
 
         println!("You guessed: {guess}");
-        let guess: u32 = guess.trim().parse().expect("Please type a number");
+        let guess: u32 = match guess.trim().parse() {
+            Ok(num) => num,
+            Err(_) => continue,
+        };
         match guess.cmp(&secret_number) {
             Ordering::Less => println!("太小了"),
             Ordering::Greater => println!("太大了"),
