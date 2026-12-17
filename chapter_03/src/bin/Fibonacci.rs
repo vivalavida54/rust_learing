@@ -4,8 +4,8 @@ fn main() {
     let mut num = String::new();
     loop {
         num.clear();
-        if io::stdin().read_line(&mut num).is_err(){
-            break
+        if io::stdin().read_line(&mut num).is_err() {
+            break;
         }
         let num: u32 = match num.trim().parse() {
             Ok(num) => num,
